@@ -1,0 +1,45 @@
+services:
+  mongo:
+    image: mongo:8.0
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build: ./apps/api
+    restart: unless-stopped
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/medloop
+      SERVER_PORT: "8080"
+      MEDLOOP_DEMO_MODE: "${MEDLOOP_DEMO_MODE:-true}"
+      JWT_SECRET: "${JWT_SECRET:-bWVkbG9vcC1kZXYtc2VjcmV0LWtleS1jaGFuZ2UtbWUtaW4tcHJvZHVjdGlvbi0xMjM0NTY3ODkw}"
+      PAYMENT_WEBHOOK_SECRET: "${PAYMENT_WEBHOOK_SECRET:-medloop-dev-webhook-secret}"
+      MEDLOOP_WEB_ORIGIN: "${MEDLOOP_WEB_ORIGIN:-http://localhost:5173}"
+      MEDLOOP_STORAGE_DIR: /data/private-files
+      MEDLOOP_COLLECTION_STATES: "${MEDLOOP_COLLECTION_STATES:-KARNATAKA}"
+    ports:
+      - "8080:8080"
+    volumes:
+      - private-files:/data/private-files
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  web:
+    build: ./apps/web
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+
+volumes:
+  mongo-data:
+  private-files:

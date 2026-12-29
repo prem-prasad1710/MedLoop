@@ -1,0 +1,15 @@
+package com.medloop.orders;
+
+public enum OrderStatus {
+    AWAITING_PRESCRIPTION_REVIEW,
+    CLARIFICATION_REQUIRED,
+    AWAITING_PAYMENT,
+    PAYMENT_FAILED,
+    PAID,
+    PROCESSING,
+    DISPATCHED,
+    OUT_FOR_DELIVERY,
+    DELIVERED,
+    CANCELLED,
+    REJECTED
+}

@@ -1,0 +1,22 @@
+# Dependencies & build output
+node_modules/
+dist/
+target/
+.vite/
+coverage/
+*.log
+
+# Local data & secrets
+.env
+.env.*
+!.env.example
+.data/
+apps/*/.data/
+e2e/artifacts/
+
+# Test / editor / OS
+surefire-reports/
+.idea/
+*.iml
+.vscode/
+.DS_Store

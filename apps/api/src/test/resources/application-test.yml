@@ -1,0 +1,13 @@
+spring:
+  data:
+    mongodb:
+      uri: ${TEST_MONGODB_URI:mongodb://127.0.0.1:27017/medloop_test}
+      auto-index-creation: true
+
+medloop:
+  jwt-secret: bWVkbG9vcC10ZXN0LXNlY3JldC1rZXktZm9yLWp1bml0LXRlc3RzLW9ubHktMTIzNDU2Nzg5MDEyMzQ1Njc4OTA=
+  demo-mode: false
+  rate-limit-enabled: false
+  storage-dir: ${java.io.tmpdir}/medloop-test-private-files
+  payment:
+    webhook-secret: test-webhook-secret

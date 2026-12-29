@@ -1,0 +1,12 @@
+package com.medloop.users;
+
+public enum Role {
+    CONSUMER,
+    FAMILY_ADMIN,
+    PHARMACY_PARTNER,
+    PHARMACIST,
+    COLLECTION_PARTNER,
+    DELIVERY_PARTNER,
+    OPERATIONS_ADMIN,
+    SUPER_ADMIN
+}

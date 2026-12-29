@@ -1,0 +1,12 @@
+{
+  "name": "medloop-e2e",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "smoke": "node smoke.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.53.0"
+  }
+}
