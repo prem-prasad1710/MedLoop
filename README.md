@@ -1,6 +1,7 @@
-# MedLoop
+<h1 align="center">MedLoop</h1>
+<img src="https://raw.githubusercontent.com/prem-prasad1710/MedLoop/refs/heads/main/Image.png" alt='banner image'>
 
-**Give medicines a responsible next chapter.**
+<h2 align="center">Give medicines a responsible next chapter</h2>
 
 MedLoop is a medicine lifecycle management platform for Indian households. It helps families track the medicines they keep at home, get timely expiry reminders, return unused or expired medicines through **authorised collection partners** where available, and order from **licence-verified pharmacy partners** with registered-pharmacist prescription review.
 
