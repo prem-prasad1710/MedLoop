@@ -50,13 +50,13 @@ export function MarketingLayout() {
   }, [location.pathname]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="marketing-theme flex min-h-screen flex-col bg-background">
       {config?.demoMode && (
         <div className="border-b border-warning/25 bg-warning-soft px-4 py-1.5 text-center text-xs font-medium text-warning-foreground">
           Demo environment — pharmacies, collection partners and disposal outcomes shown here are simulated.
         </div>
       )}
-      <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
+      <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/65">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6 lg:px-8">
           <Logo />
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Marketing navigation">

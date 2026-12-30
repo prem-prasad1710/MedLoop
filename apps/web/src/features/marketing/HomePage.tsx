@@ -10,7 +10,6 @@ import {
   PackageCheck,
   Pill,
   Recycle,
-  ScanLine,
   ShieldCheck,
   Sparkles,
   Store,
@@ -23,6 +22,8 @@ import { Button } from "@/components/ui/button";
 import { DemoBadge } from "@/components/ui/callout";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { CheckItem, CtaBand, Eyebrow, FeatureCard, Section, SectionHeading } from "@/features/marketing/components";
+import { Reveal, StaggerGrid } from "@/features/marketing/Reveal";
+import { cn } from "@/lib/utils";
 
 const STEPS: { icon: LucideIcon; step: string; title: string; text: string }[] = [
   { icon: Pill, step: "01", title: "Record your cabinet", text: "Add medicines manually or scan the pack. Every detail is reviewed by you before it is saved." },
@@ -90,12 +91,13 @@ export function HomePage() {
     <>
       {/* ------------------------------------------------------------ Hero */}
       <section className="relative overflow-hidden border-b border-border">
-        <div className="hero-grid pointer-events-none absolute inset-0 opacity-80" aria-hidden="true" />
+        <div className="hero-mesh pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="hero-grid pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
           <div className="animate-fade-up">
             <Eyebrow>Medicine lifecycle management for Indian households</Eyebrow>
-            <h1 className="mt-6 text-[38px] font-semibold leading-[1.05] tracking-tight sm:text-[52px] lg:text-[58px]">
-              Give medicines a <span className="text-primary">responsible</span> next chapter.
+            <h1 className="font-display mt-6 text-[38px] font-semibold leading-[1.04] tracking-tight sm:text-[52px] lg:text-[58px]">
+              Give medicines a <span className="bg-gradient-to-r from-primary to-[var(--brand,#167a61)] bg-clip-text text-transparent">responsible</span> next chapter.
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               MedLoop helps your household keep track of every medicine, remember expiry dates in time, and — where authorised partners are available — return unused or expired medicines safely through verified collection.
@@ -119,7 +121,18 @@ export function HomePage() {
 
           {/* Product preview — static sample data, clearly labelled */}
           <div className="relative animate-fade-up [animation-delay:120ms]">
-            <div className="rounded-2xl border border-border bg-surface p-4 shadow-float sm:p-5" aria-label="Product preview with sample data">
+            <div className="marketing-image-frame animate-float-slow absolute -right-4 -top-6 z-0 hidden w-[46%] overflow-hidden rounded-2xl border border-border sm:block lg:-right-8 lg:-top-10">
+              <img
+                src="/marketing/hero-family-cabinet.png"
+                alt="Illustration of an organized home medicine shelf"
+                className="aspect-[4/3] h-full w-full object-cover"
+                width={480}
+                height={360}
+                loading="eager"
+                fetchPriority="high"
+              />
+            </div>
+            <div className="relative z-10 rounded-2xl border border-border/80 bg-surface/95 p-4 shadow-float backdrop-blur-sm sm:ml-auto sm:max-w-[92%] sm:p-5" aria-label="Product preview with sample data">
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <p className="text-sm font-semibold">Sharma Family Cabinet</p>
@@ -161,7 +174,7 @@ export function HomePage() {
                 </p>
               </div>
             </div>
-            <div className="absolute -bottom-5 -left-3 hidden rounded-xl border border-border bg-surface px-4 py-3 shadow-float sm:block">
+            <div className="animate-float-delayed absolute -bottom-5 -left-3 z-20 hidden rounded-xl border border-border bg-surface/95 px-4 py-3 shadow-float backdrop-blur-sm sm:block">
               <p className="flex items-center gap-2 text-xs font-semibold">
                 <Sparkles className="size-4 text-primary" /> +50 Impact Points
               </p>
@@ -171,9 +184,30 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* ------------------------------------------------------------ Visual band */}
+      <section className="border-b border-border bg-secondary/40 py-8 sm:py-10">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className="overflow-hidden rounded-2xl border border-border marketing-image-frame">
+              <img
+                src="/marketing/scan-medicine.png"
+                alt="Scanning a medicine pack with MedLoop on a phone"
+                className="aspect-[16/7] w-full object-cover sm:aspect-[16/6]"
+                width={1280}
+                height={480}
+                loading="lazy"
+              />
+            </div>
+            <p className="mt-4 text-center text-sm text-muted-foreground sm:text-[15px]">
+              Scan, confirm, and track — every field stays under your review before it enters your household cabinet.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
       {/* ------------------------------------------------------------ Principles */}
       <Section className="py-10 sm:py-12">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <StaggerGrid className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <FeatureCard icon={ShieldCheck} title="Medicine safety comes first">
             Convenience never overrides safety. We never suggest consuming a medicine to avoid waste.
           </FeatureCard>
@@ -186,56 +220,74 @@ export function HomePage() {
           <FeatureCard icon={PackageCheck} title="Honest collection tracking">
             Collection requests, physical handovers and verified disposal outcomes are shown as distinct steps.
           </FeatureCard>
-        </div>
+        </StaggerGrid>
       </Section>
 
       {/* ------------------------------------------------------------ How it works */}
       <Section muted>
-        <SectionHeading
-          align="center"
-          eyebrow="How it works"
-          title="From cabinet to responsible return, in four clear steps"
-          description="Every step is designed to keep you in control of your household's medicines and honest about what has actually happened to them."
-        />
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Reveal>
+          <SectionHeading
+            align="center"
+            eyebrow="How it works"
+            title="From cabinet to responsible return, in four clear steps"
+            description="Every step is designed to keep you in control of your household's medicines and honest about what has actually happened to them."
+          />
+        </Reveal>
+        <StaggerGrid className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((step) => (
-            <div key={step.step} className="relative rounded-xl border border-border bg-card p-5 shadow-card">
+            <div
+              key={step.step}
+              className="group relative rounded-2xl border border-border bg-card p-5 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-float"
+            >
               <div className="flex items-center justify-between">
-                <span className="flex size-10 items-center justify-center rounded-lg bg-accent text-accent-foreground">
+                <span className="flex size-10 items-center justify-center rounded-xl bg-accent text-accent-foreground transition-colors group-hover:bg-primary/15 group-hover:text-primary">
                   <step.icon className="size-5" />
                 </span>
-                <span className="tabular text-sm font-semibold text-muted-foreground/60">{step.step}</span>
+                <span className="tabular font-display text-sm font-semibold text-muted-foreground/60">{step.step}</span>
               </div>
               <h3 className="mt-4 text-[15px] font-semibold">{step.title}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
             </div>
           ))}
-        </div>
+        </StaggerGrid>
       </Section>
 
       {/* ------------------------------------------------------------ Medicine cabinet */}
       <Section>
         <div className="grid items-center gap-12 lg:grid-cols-2">
-          <div>
-            <SectionHeading
-              eyebrow="Medicine cabinet"
-              title="Know what's in your cabinet — and what needs attention"
-              description="A searchable household inventory organised around expiry dates, family members and medicine categories."
-            />
-            <ul className="mt-6 space-y-3">
-              <CheckItem>Add medicines manually or with the smart scanner — always confirmed by you.</CheckItem>
-              <CheckItem>Every record gets a lifecycle passport: added, confirmed, reminded, removed, handed over, outcome recorded.</CheckItem>
-              <CheckItem>Expiry categories are transparent: expired, expiring within 30 days, within recorded expiry, or expiry missing.</CheckItem>
-              <CheckItem>Reminders are configurable, and never recommend consuming medicines to avoid waste.</CheckItem>
-            </ul>
-            <Button asChild className="mt-7" variant="outline">
-              <Link to="/for-families">
-                Built for families <ArrowRight />
-              </Link>
-            </Button>
-          </div>
+          <Reveal>
+            <div>
+              <MarketingPhoto
+                src="/marketing/hero-family-cabinet.png"
+                alt="Family medicine cabinet at home"
+                className="mb-8 lg:hidden"
+              />
+              <SectionHeading
+                eyebrow="Medicine cabinet"
+                title="Know what's in your cabinet — and what needs attention"
+                description="A searchable household inventory organised around expiry dates, family members and medicine categories."
+              />
+              <ul className="mt-6 space-y-3">
+                <CheckItem>Add medicines manually or with the smart scanner — always confirmed by you.</CheckItem>
+                <CheckItem>Every record gets a lifecycle passport: added, confirmed, reminded, removed, handed over, outcome recorded.</CheckItem>
+                <CheckItem>Expiry categories are transparent: expired, expiring within 30 days, within recorded expiry, or expiry missing.</CheckItem>
+                <CheckItem>Reminders are configurable, and never recommend consuming medicines to avoid waste.</CheckItem>
+              </ul>
+              <Button asChild className="mt-7" variant="outline">
+                <Link to="/for-families">
+                  Built for families <ArrowRight />
+                </Link>
+              </Button>
+            </div>
+          </Reveal>
 
-          <div className="rounded-2xl border border-border bg-card p-5 shadow-float">
+          <Reveal delay={120} className="space-y-5">
+            <MarketingPhoto
+              src="/marketing/hero-family-cabinet.png"
+              alt="Family medicine cabinet at home"
+              className="hidden lg:block"
+            />
+            <div className="rounded-2xl border border-border bg-card p-5 shadow-float">
             <div className="flex items-center justify-between">
               <p className="text-sm font-semibold">Cabinet overview</p>
               <DemoBadge label="Sample data" />
@@ -256,14 +308,17 @@ export function HomePage() {
                 </div>
               ))}
             </div>
-          </div>
+            </div>
+          </Reveal>
         </div>
       </Section>
 
       {/* ------------------------------------------------------------ Safe collection */}
       <Section muted>
         <div className="grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
-          <div className="order-2 rounded-2xl border border-border bg-card p-5 shadow-float lg:order-1">
+          <Reveal className="order-2 space-y-5 lg:order-1">
+            <MarketingPhoto src="/marketing/safe-collection.png" alt="Authorized safe medicine collection handover" />
+            <div className="rounded-2xl border border-border bg-card p-5 shadow-float">
             <div className="flex items-center justify-between">
               <p className="text-sm font-semibold">Collection tracking</p>
               <StatusBadge kind="collection" status="COLLECTED" />
@@ -285,9 +340,11 @@ export function HomePage() {
                 </li>
               ))}
             </ol>
-          </div>
+            </div>
+          </Reveal>
 
-          <div className="order-1 lg:order-2">
+          <Reveal delay={100} className="order-1 lg:order-2">
+            <div>
             <SectionHeading
               eyebrow="Safe collection"
               title="A request is not a disposal. We keep those clearly separate."
@@ -304,14 +361,16 @@ export function HomePage() {
                 How safe collection works <ArrowRight />
               </Link>
             </Button>
-          </div>
+            </div>
+          </Reveal>
         </div>
       </Section>
 
       {/* ------------------------------------------------------------ Pharmacy network */}
       <Section>
         <div className="grid items-center gap-12 lg:grid-cols-2">
-          <div>
+          <Reveal>
+            <div>
             <SectionHeading
               eyebrow="Authorised pharmacy network"
               title="Order from verified pharmacies — with real price transparency"
@@ -328,8 +387,10 @@ export function HomePage() {
                 For pharmacy partners <ArrowRight />
               </Link>
             </Button>
-          </div>
+            </div>
+          </Reveal>
 
+          <Reveal delay={120}>
           <div className="rounded-2xl border border-border bg-card p-5 shadow-float">
             <div className="flex items-center justify-between gap-2">
               <div>
@@ -357,13 +418,15 @@ export function HomePage() {
               Both pharmacies display a “Licence verified” badge. An unverified pharmacy is never shown publicly or allowed to fulfil orders.
             </p>
           </div>
+          </Reveal>
         </div>
       </Section>
 
       {/* ------------------------------------------------------------ Family + impact */}
       <Section muted>
         <div className="grid gap-10 lg:grid-cols-2">
-          <div>
+          <Reveal>
+            <div>
             <SectionHeading
               eyebrow="Family care"
               title="One household, everyone in the loop"
@@ -383,9 +446,11 @@ export function HomePage() {
                 Family sharing uses household permissions and recorded consent. View-only members can see but not change records.
               </FeatureCard>
             </div>
-          </div>
+            </div>
+          </Reveal>
 
-          <div>
+          <Reveal delay={100}>
+            <div>
             <SectionHeading
               eyebrow="Impact & mission"
               title="Reward responsibility — never unnecessary purchases"
@@ -412,18 +477,31 @@ export function HomePage() {
             <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
               Environmental figures are shown only when supported by a documented methodology, and are always labelled as estimates.
             </p>
-          </div>
+            </div>
+          </Reveal>
         </div>
       </Section>
 
       {/* ------------------------------------------------------------ FAQ */}
       <Section>
-        <SectionHeading align="center" eyebrow="Questions" title="What people usually ask" />
-        <Accordion items={FAQS} className="mx-auto mt-10 max-w-3xl" />
+        <Reveal>
+          <SectionHeading align="center" eyebrow="Questions" title="What people usually ask" />
+        </Reveal>
+        <Reveal delay={80}>
+          <Accordion items={FAQS} className="mx-auto mt-10 max-w-3xl" />
+        </Reveal>
       </Section>
 
       <CtaBand />
     </>
+  );
+}
+
+function MarketingPhoto({ src, alt, className }: { src: string; alt: string; className?: string }) {
+  return (
+    <div className={cn("overflow-hidden rounded-2xl border border-border marketing-image-frame", className)}>
+      <img src={src} alt={alt} className="aspect-[4/3] w-full object-cover" width={640} height={480} loading="lazy" />
+    </div>
   );
 }
 
